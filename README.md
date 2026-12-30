@@ -57,7 +57,9 @@ instances needed in an hour = max(minInstances, ceil(requests_per_second / (inst
 - **Stateless design:** Nothing is stored in server memory or local disk. All saved scenarios persist in PostgreSQL so restarts or redeploys never lose data.
 - **No secrets in code:** `DATABASE_URL` and student metadata are loaded only via environment variables.
 
-> **Note:** Remember to attach your PNG/PDF architecture diagram file here and upload it in the submission form.
+![CloudWise System Architecture](docs/architecture-diagram.png)
+
+> Direct diagram link: `https://github.com/AyushChaubey819/cloudwise-abes/blob/main/docs/architecture-diagram.png`
 
 ---
 
