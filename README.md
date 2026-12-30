@@ -43,7 +43,7 @@ instances needed in an hour = max(minInstances, ceil(requests_per_second / (inst
         │
         ▼  SQL over TLS (DATABASE_URL)
 [ Neon / Supabase Free Postgres Database (PaaS / DBaaS) ]
-   └── Table: scenarios (id, name, workload_json, estimate_json, created_at)
+   └── Table: cloudwise_scenarios (id, name, workload_json, estimate_json, created_at)
 ```
 
 | Layer | Where It Runs | Service Model | Why This Choice |
@@ -78,7 +78,7 @@ If all **800 students** open CloudWise at the exact same moment:
 3. **How elasticity handles it:**
    - Vercel Serverless Functions automatically scale out new isolated instances horizontally to absorb concurrent `POST /api/estimate` and `/health` requests, then scale back to zero when idle.
    - Using connection pooling (Neon's `-pooler` URL or Supabase's PgBouncer pooler) and our small `Pool({ max: 5 })` keeps per-function DB connections bounded so the database does not run out of slots.
-   - The `scenarios` table is indexed on `created_at DESC` and caps listings to 100 rows to keep queries fast under load.
+   - The `cloudwise_scenarios` table is indexed on `created_at DESC` and caps listings to 100 rows to keep queries fast under load.
 
 ---
 

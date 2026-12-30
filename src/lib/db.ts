@@ -46,7 +46,7 @@ function getPool(): Pool {
 async function ensureSchema(pool: Pool): Promise<void> {
   if (globalThis.__cloudwiseSchemaReady) return;
   await pool.query(`
-    CREATE TABLE IF NOT EXISTS scenarios (
+    CREATE TABLE IF NOT EXISTS cloudwise_scenarios (
       id TEXT PRIMARY KEY,
       name TEXT NOT NULL,
       workload_json JSONB NOT NULL,
@@ -55,8 +55,8 @@ async function ensureSchema(pool: Pool): Promise<void> {
     );
   `);
   await pool.query(`
-    CREATE INDEX IF NOT EXISTS idx_scenarios_created_at
-    ON scenarios (created_at DESC);
+    CREATE INDEX IF NOT EXISTS idx_cloudwise_scenarios_created_at
+    ON cloudwise_scenarios (created_at DESC);
   `);
   globalThis.__cloudwiseSchemaReady = true;
 }
@@ -87,7 +87,7 @@ export async function listScenarios(): Promise<SavedScenario[]> {
   await ensureSchema(pool);
   const { rows } = await pool.query<ScenarioRow>(
     `SELECT id, name, workload_json, estimate_json, created_at
-     FROM scenarios
+     FROM cloudwise_scenarios
      ORDER BY created_at DESC
      LIMIT 100`
   );
@@ -99,7 +99,7 @@ export async function getScenarioById(id: string): Promise<SavedScenario | null>
   await ensureSchema(pool);
   const { rows } = await pool.query<ScenarioRow>(
     `SELECT id, name, workload_json, estimate_json, created_at
-     FROM scenarios
+     FROM cloudwise_scenarios
      WHERE id = $1
      LIMIT 1`,
     [id]
@@ -116,7 +116,7 @@ export async function createScenario(
   const pool = getPool();
   await ensureSchema(pool);
   const { rows } = await pool.query<ScenarioRow>(
-    `INSERT INTO scenarios (id, name, workload_json, estimate_json)
+    `INSERT INTO cloudwise_scenarios (id, name, workload_json, estimate_json)
      VALUES ($1, $2, $3::jsonb, $4::jsonb)
      RETURNING id, name, workload_json, estimate_json, created_at`,
     [id, name, JSON.stringify(workload), JSON.stringify(estimate)]
@@ -127,6 +127,6 @@ export async function createScenario(
 export async function deleteScenarioById(id: string): Promise<boolean> {
   const pool = getPool();
   await ensureSchema(pool);
-  const result = await pool.query(`DELETE FROM scenarios WHERE id = $1`, [id]);
+  const result = await pool.query(`DELETE FROM cloudwise_scenarios WHERE id = $1`, [id]);
   return (result.rowCount ?? 0) > 0;
 }
