@@ -147,7 +147,7 @@ Deletes a saved scenario by ID.
 ## 7. Important Links
 - **Live Demo (Frontend):** `[https://your-project.vercel.app]`
 - **Health Endpoint:** `[https://your-project.vercel.app/health]`
-- **GitHub Repository:** `https://github.com/AyushChaubey819/CLoud-Computing`
+- **GitHub Repository:** `https://github.com/AyushChaubey819/cloudwise-abes`
 - **Demo Video (2–3 min):** `[https://youtu.be/... or Google Drive view link]`
 
 ---
